@@ -1,2 +1,5 @@
 ingenium-lib>=0.1.2
-ingenium-lib-openmct>=0.1.0
+# TODO(openmct): uncomment once ingenium-lib-openmct is published to PyPI
+# (it exists but is not yet released); until then install it editable:
+# pip install -e ../ingenium-lib-openmct
+# ingenium-lib-openmct>=0.1.0
