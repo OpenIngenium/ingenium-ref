@@ -1,0 +1,29 @@
+{
+    "inputs": {
+        "start_time": "2026-08-17T22:00:00Z",
+        "end_time": null,
+        "timeout": 600
+    },
+    "entries": [
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel_id": "E-0001",
+                "channel_name": "E-0001,BUS_VOLTAGE",
+                "dn_eu": "EU",
+                "min_max": "MAX",
+                "verification_condition": "GREATER_THAN,28,,"
+            }
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel_id": "T-0042",
+                "channel_name": "T-0042,BATT_TEMP",
+                "dn_eu": "DN",
+                "min_max": "MIN",
+                "verification_condition": "LESS_THAN,10,,"
+            }
+        }
+    ]
+}

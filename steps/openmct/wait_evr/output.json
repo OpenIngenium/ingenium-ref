@@ -1,0 +1,30 @@
+{
+    "custom_script_status": "ERROR",
+    "entries": [
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "evr_level": "ACTIVITY_LO",
+                "evr_id": "42",
+                "evr_name": "ELEC_001_INIT",
+                "message_filter": "init complete",
+                "verification_condition": "EXISTS"
+            },
+            "verification_status": "ERROR",
+            "entry_outputs": {}
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "evr_level": "WARNING_HI",
+                "evr_id": null,
+                "evr_name": "PWR_BUS_UNDERVOLT",
+                "message_filter": null,
+                "verification_condition": "DOES_NOT_EXIST"
+            },
+            "verification_status": "ERROR",
+            "entry_outputs": {}
+        }
+    ],
+    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+}

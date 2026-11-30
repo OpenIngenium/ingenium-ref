@@ -1,0 +1,20 @@
+{
+    "custom_script_status": "ERROR",
+    "entries": [
+        {
+            "entry_inputs": {
+                "command_string": "SIM__SET_MODE with MODE \"SAFE\""
+            },
+            "verification_status": "ERROR",
+            "entry_outputs": {}
+        },
+        {
+            "entry_inputs": {
+                "command_string": "SIM__INJECT_FAULT with FAULT_ID 7"
+            },
+            "verification_status": "ERROR",
+            "entry_outputs": {}
+        }
+    ],
+    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+}

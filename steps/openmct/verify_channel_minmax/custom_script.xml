@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
+<custom-scripts>
+    <header mission_name="OPENMCT" />
+    <custom_script description="Verify a telemetry channel's minimum or maximum value over a time window via OpenMCT (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="verify_channel_minmax" script_path="verify_channel_minmax.py" is_command="false">
+        <input_field name="start_time" description="The start time of the query window. Any two of start_time, end_time, and timeout are required." phase="AUTHORING" required="NO" type="TIME"></input_field>
+        <input_field name="end_time" description="The end time of the query window. Any two of start_time, end_time, and timeout are required." phase="AUTHORING" required="NO" type="TIME"></input_field>
+        <input_field name="timeout" description="The duration of the query window, combined with start_time or end_time. Any two of start_time, end_time, and timeout are required." phase="AUTHORING" required="NO" type="INT"></input_field>
+        <script_entry>
+            <input_field name="datapath" description="Data path to route the telemetry query through" phase="AUTHORING" required="YES" type="DATA_PATH"></input_field>
+            <input_field name="channel_id" description="The channel id to query (e.g. E-0001)" phase="AUTHORING" required="YES" type="STRING"></input_field>
+            <input_field name="channel_name" description="The channel name from the selected dictionary" phase="AUTHORING" required="NO" type="FLIGHT_TELEM"></input_field>
+            <input_field name="dn_eu" description="Evaluate the engineering unit (EU) or raw value (DN)." phase="AUTHORING" required="YES" type="ENUM" default_value="EU">
+                <enumeration>
+                    <enum symbolic="DN"></enum>
+                    <enum symbolic="EU"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="min_max" description="Evaluate the minimum or maximum value observed in the query window." phase="AUTHORING" required="YES" type="ENUM" default_value="MAX">
+                <enumeration>
+                    <enum symbolic="MIN"></enum>
+                    <enum symbolic="MAX"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="verification_condition" description="How to evaluate the min/max telemetry value" phase="AUTHORING" required="YES" type="VERIFICATION_COND"></input_field>
+            <output_field description="The value of the telemetry prior to min/max evaluation" name="measured_value" type="STRING"/>
+            <output_field description="The actual telemetry value (after dn/eu and min/max evaluation)" name="actual_value" type="STRING"/>
+            <output_field description="The timestamp when the min/max telemetry value was recorded" name="telem_time" type="STRING"/>
+            <output_field description="Channel id" name="channel_id" type="STRING"/>
+            <output_field description="Raw (data number) value" name="dn" type="STRING"/>
+            <output_field description="Engineering unit value" name="eu" type="STRING"/>
+            <output_field description="Event received time" name="ert" type="STRING"/>
+            <output_field description="Spacecraft event time" name="scet" type="STRING"/>
+            <output_field description="Spacecraft clock" name="sclk" type="STRING"/>
+            <output_field description="Local solar time" name="lst" type="STRING"/>
+            <output_field description="Sample record type" name="record_type" type="STRING"/>
+            <output_field description="DN alarm state (NONE, RED, YELLOW)" name="dn_alarm_state" type="STRING"/>
+            <output_field description="EU alarm state (NONE, RED, YELLOW)" name="eu_alarm_state" type="STRING"/>
+            <output_field description="Channel module" name="module" type="STRING"/>
+            <output_field description="Realtime flag" name="realtime" type="STRING"/>
+            <output_field description="Deep Space Station id" name="dss_id" type="STRING"/>
+            <output_field description="Stale flag (0 or 1)" name="is_stale" type="INT"/>
+        </script_entry>
+        <advanced_layout>
+            <section>
+                <section_header>
+                    <layout_display>
+                        <template template="Querying channels from: {start_time} to: {end_time} with timeout: {timeout}."></template>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_display>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="start_time">
+                        <label label_content="Start Time" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="1" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="end_time">
+                        <label label_content="End Time" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="6" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="timeout">
+                        <label label_content="Timeout" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="11" width="2" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </section>
+            <entry_section>
+                <section_header>
+                    <layout_display>
+                        <template template="Channel: {channel_name} {channel_id}"></template>
+                        <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <layout_display>
+                        <template template="{min_max} ({dn_eu}) {verification_condition}"></template>
+                        <layout row="2" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <icon icon_type="STATUS">
+                        <mouseover_display>
+                            <mouseover_element field_name="dn" display_name="DN:"></mouseover_element>
+                            <mouseover_element field_name="eu" display_name="EU:"></mouseover_element>
+                            <mouseover_element field_name="ert" display_name="Event Time:"></mouseover_element>
+                        </mouseover_display>
+                        <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
+                    </icon>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="datapath" tool_tip="Data path to route the telemetry query through">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="channel_id" tool_tip="The channel id to query">
+                        <label label_content="Channel ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="channel_name" tool_tip="The channel name from the selected dictionary">
+                        <label label_content="Channel Name" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="5" width="8" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="dn_eu" tool_tip="Evaluate the engineering unit (EU) or raw value (DN)">
+                        <label label_content="DN or EU?" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="1" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="min_max" tool_tip="Evaluate the minimum or maximum value observed in the window">
+                        <label label_content="Min or Max?" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="4" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="verification_condition" tool_tip="How to evaluate the min/max telemetry value">
+                        <label label_content="Verification Condition" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+                <section_results>
+                    <layout_field field_name="measured_value">
+                        <label label_content="Measured Value" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="actual_value">
+                        <label label_content="Actual Value" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="telem_time">
+                        <label label_content="Telem Time" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="channel_id">
+                        <label label_content="Channel ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="dn">
+                        <label label_content="DN" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="eu">
+                        <label label_content="EU" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="ert">
+                        <label label_content="ERT" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="scet">
+                        <label label_content="SCET" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="sclk">
+                        <label label_content="SCLK" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="lst">
+                        <label label_content="LST" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="record_type">
+                        <label label_content="Record Type" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="dn_alarm_state">
+                        <label label_content="DN Alarm" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="5" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="eu_alarm_state">
+                        <label label_content="EU Alarm" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="5" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="module">
+                        <label label_content="Module" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="5" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="realtime">
+                        <label label_content="Realtime" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="6" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="dss_id">
+                        <label label_content="DSS ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="6" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="is_stale">
+                        <label label_content="Is Stale" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="6" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_results>
+            </entry_section>
+        </advanced_layout>
+    </custom_script>
+</custom-scripts>

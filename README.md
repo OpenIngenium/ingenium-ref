@@ -22,6 +22,15 @@ Steps live here rather than alongside the libraries they depend on, so that the
         -   `run_script/`: Start a COSMOS script and optionally wait for completion.
         -   `halt_all_scripts/`: Halt every running COSMOS script.
         -   `query_telem/`: Query and verify COSMOS telemetry.
+    -   `openmct/`: Steps for [OpenMCT](https://nasa.github.io/openmct/), built on `ing_lib_openmct`.
+        All are stubs reporting ERROR until the library exists; step contracts are defined for `send_cmd`, `send_cmd_sse`, and `uplink_file`.
+        -   `send_cmd/`: Send commands via OpenMCT.
+        -   `send_cmd_sse/`: Send commands via OpenMCT SSE.
+        -   `wait_verify_channel/`: Wait for and/or verify a telemetry channel.
+        -   `verify_channel_minmax/`: Verify a channel's minimum or maximum value over a time window.
+        -   `wait_evr/`: Wait for an EVR message.
+        -   `graph_telem/`: Graph telemetry channels and/or EVRs over a time window.
+        -   `uplink_file/`: Uplink a file to the vehicle.
 -   `tests/`: Pytest suite, mirroring the adaptation layout.
     -   `cosmos/`: Unit tests for the COSMOS steps (the COSMOS API is mocked; no live server needed).
     -   `reference/`: Smoke tests that run the reference steps end to end as subprocesses.
@@ -46,6 +55,8 @@ Install only the adaptation you need:
 
 ```bash
 pip install -r steps/cosmos/requirements.txt
+# or
+pip install -r steps/openmct/requirements.txt
 # or
 pip install -r steps/reference/requirements.txt
 ```

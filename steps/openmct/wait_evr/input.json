@@ -1,0 +1,29 @@
+{
+    "inputs": {
+        "start_time": "2026-08-17T22:00:00Z",
+        "timeout": 60,
+        "lookback": 10
+    },
+    "entries": [
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "evr_level": "ACTIVITY_LO",
+                "evr_id": "42",
+                "evr_name": "ELEC_001_INIT",
+                "message_filter": "init complete",
+                "verification_condition": "EXISTS"
+            }
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "evr_level": "WARNING_HI",
+                "evr_id": null,
+                "evr_name": "PWR_BUS_UNDERVOLT",
+                "message_filter": null,
+                "verification_condition": "DOES_NOT_EXIST"
+            }
+        }
+    ]
+}

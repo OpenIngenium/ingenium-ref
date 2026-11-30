@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
+<custom-scripts>
+    <header mission_name="OPENMCT" />
+    <custom_script description="Send commands to the vehicle via OpenMCT (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="send_cmd" script_path="send_cmd.py" is_command="true">
+        <input_field name="datapath" description="Data path to route commanding through" phase="AUTHORING" required="YES" type="DATA_PATH" />
+        <script_entry>
+            <input_field name="command_type" description="Hardware (HW) or flight software (FSW) command" phase="AUTHORING" required="YES" type="ENUM" default_value="FSW">
+                <enumeration>
+                    <enum symbolic="HW"></enum>
+                    <enum symbolic="FSW"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="command_string" description="Command stem and arguments" phase="AUTHORING" required="YES" type="FLIGHT_COMMAND" />
+            <input_field name="verify_receipt" description="Wait for verification that the command was received" phase="AUTHORING" required="YES" type="BOOL" default_value="false" />
+            <input_field name="verify_timeout" description="Seconds to wait for command receipt verification" phase="AUTHORING" required="YES" type="INT" default_value="30" />
+            <output_field description="Command Status" name="cmd_status" type="STRING" />
+            <output_field description="Command Timestamp" name="timestamp" type="STRING" />
+        </script_entry>
+        <advanced_layout>
+            <section>
+                <section_header>
+                    <layout_display>
+                        <template template="Sending commands over data path: {datapath}"></template>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_display>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="datapath" tool_tip="Data path to route commanding through">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </section>
+            <entry_section>
+                <section_header>
+                    <layout_display>
+                        <template template="Send {command_type}: {command_string}"></template>
+                        <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <icon icon_type="STATUS">
+                        <mouseover_display>
+                            <mouseover_element field_name="cmd_status" display_name="Command Status:"></mouseover_element>
+                            <mouseover_element field_name="timestamp" display_name="Command Time:"/>
+                        </mouseover_display>
+                        <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
+                    </icon>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="command_type" tool_tip="Hardware or flight software command">
+                        <label label_content="Type" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="verify_receipt" tool_tip="Wait for verification of command receipt">
+                        <label label_content="Verify Receipt?" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="7" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="verify_timeout" tool_tip="Seconds to wait for command receipt">
+                        <label label_content="Timeout (s)" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="10" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="command_string" tool_tip="Command stem and arguments">
+                        <label label_content="Command String" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </entry_section>
+        </advanced_layout>
+    </custom_script>
+</custom-scripts>

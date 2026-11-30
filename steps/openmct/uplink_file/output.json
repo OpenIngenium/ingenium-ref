@@ -1,0 +1,28 @@
+{
+    "custom_script_status": "ERROR",
+    "entries": [
+        {
+            "entry_inputs": {
+                "file_path": "/home/user/config/tables/ptable_01.tbl",
+                "onboard_path": "/cf/upload/ptable_01.tbl",
+                "overwrite": false,
+                "verify_receipt": true,
+                "verify_timeout": 60
+            },
+            "verification_status": "ERROR",
+            "entry_outputs": {}
+        },
+        {
+            "entry_inputs": {
+                "file_path": "/home/user/config/scripts/boot_safe.prc",
+                "onboard_path": "/cf/scripts/boot_safe.prc",
+                "overwrite": true,
+                "verify_receipt": false,
+                "verify_timeout": 30
+            },
+            "verification_status": "ERROR",
+            "entry_outputs": {}
+        }
+    ],
+    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+}

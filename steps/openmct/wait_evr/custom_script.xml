@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
+<custom-scripts>
+    <header mission_name="OPENMCT" />
+    <custom_script description="Wait for an EVR message via OpenMCT (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="wait_evr" script_path="wait_evr.py" is_command="false">
+        <input_field name="start_time" description="The start time to query against (if none is provided the script will use the current time)." phase="AUTHORING" required="YES" type="TIME"></input_field>
+        <input_field name="timeout" description="This, along with the start time, determines the time range to look for the EVR" phase="AUTHORING" required="YES" type="INT"></input_field>
+        <input_field name="lookback" description="A negative offset on the start time to use in the query." phase="AUTHORING" required="YES" type="INT"></input_field>
+        <script_entry>
+            <input_field name="datapath" description="Data path to route the EVR query through" phase="AUTHORING" required="YES" type="DATA_PATH"></input_field>
+            <input_field name="evr_level" description="EVR level filter" phase="AUTHORING" required="NO" type="ENUM">
+                <enumeration>
+                    <enum symbolic="FATAL"></enum>
+                    <enum symbolic="WARNING_HI"></enum>
+                    <enum symbolic="WARNING_LO"></enum>
+                    <enum symbolic="WARNING"></enum>
+                    <enum symbolic="COMMAND"></enum>
+                    <enum symbolic="ACTIVITY_HI"></enum>
+                    <enum symbolic="ACTIVITY_LO"></enum>
+                    <enum symbolic="DIAGNOSTIC"></enum>
+                    <enum symbolic="FAULT"></enum>
+                    <enum symbolic="EVR_UNKNOWN"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="evr_id" description="EVR event id to match" phase="AUTHORING" required="NO" type="STRING"></input_field>
+            <input_field name="evr_name" description="EVR name to match" phase="AUTHORING" required="NO" type="FLIGHT_EVR"></input_field>
+            <input_field name="message_filter" description="Only match EVRs whose message contains this text" phase="AUTHORING" required="NO" type="STRING"></input_field>
+            <input_field name="verification_condition" description="Whether a matching EVR must exist or not exist in the query window" phase="AUTHORING" required="YES" type="ENUM" default_value="EXISTS">
+                <enumeration>
+                    <enum symbolic="EXISTS"></enum>
+                    <enum symbolic="DOES_NOT_EXIST"></enum>
+                </enumeration>
+            </input_field>
+            <output_field description="EVR name" name="name" type="STRING"/>
+            <output_field description="EVR name (alternate key)" name="evr_name" type="STRING"/>
+            <output_field description="EVR module" name="module" type="STRING"/>
+            <output_field description="EVR level" name="level" type="STRING"/>
+            <output_field description="EVR message text" name="message" type="STRING"/>
+            <output_field description="EVR metadata values" name="metadata_values" type="STRING"/>
+            <output_field description="EVR metadata keywords" name="metadata_keywords" type="STRING"/>
+            <output_field description="EVR event id" name="event_id" type="STRING"/>
+            <output_field description="EVR record type" name="record_type" type="STRING"/>
+            <output_field description="Event received time" name="ert" type="STRING"/>
+            <output_field description="Spacecraft event time" name="scet" type="STRING"/>
+            <output_field description="Spacecraft clock" name="sclk" type="STRING"/>
+            <output_field description="Local solar time" name="lst" type="STRING"/>
+            <output_field description="Received time" name="rct" type="STRING"/>
+            <output_field description="Deep Space Station id" name="dss_id" type="INT"/>
+            <output_field description="Realtime flag" name="realtime" type="STRING"/>
+            <output_field description="Session id" name="session_id" type="INT"/>
+            <output_field description="Session host" name="session_host" type="STRING"/>
+            <output_field description="From SSE flag" name="from_sse" type="STRING"/>
+            <output_field description="Virtual channel id" name="vcid" type="STRING"/>
+            <output_field description="Stale flag (0 or 1)" name="is_stale" type="INT"/>
+        </script_entry>
+        <advanced_layout>
+            <section>
+                <section_header>
+                    <layout_display>
+                        <template template="Waiting for EVRs starting: {start_time} with lookback: {lookback} and timeout: {timeout}."></template>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_display>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="start_time">
+                        <label label_content="Start Time" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="lookback">
+                        <label label_content="Lookback" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="6" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="timeout">
+                        <label label_content="Timeout" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="9" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </section>
+            <entry_section>
+                <section_header>
+                    <layout_display>
+                        <template template="EVR: {evr_name}"></template>
+                        <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <layout_display>
+                        <template template="{verification_condition}: level {evr_level} id {evr_id}"></template>
+                        <layout row="2" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <icon icon_type="STATUS">
+                        <mouseover_display>
+                            <mouseover_element field_name="level" display_name="Level:"></mouseover_element>
+                            <mouseover_element field_name="message" display_name="Message:"></mouseover_element>
+                            <mouseover_element field_name="ert" display_name="Event Time:"></mouseover_element>
+                        </mouseover_display>
+                        <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
+                    </icon>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="datapath" tool_tip="Data path to route the EVR query through">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_level" tool_tip="EVR level filter">
+                        <label label_content="Level" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_id" tool_tip="EVR event id to match">
+                        <label label_content="EVR ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="4" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_name" tool_tip="EVR name to match">
+                        <label label_content="EVR Name" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="message_filter" tool_tip="Only match EVRs whose message contains this text">
+                        <label label_content="Message Filter" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="8" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="verification_condition" tool_tip="Whether a matching EVR must exist or not exist in the query window">
+                        <label label_content="Verification" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+                <section_results>
+                    <layout_field field_name="name">
+                        <label label_content="Name" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_name">
+                        <label label_content="EVR Name" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="module">
+                        <label label_content="Module" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="level">
+                        <label label_content="Level" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="message">
+                        <label label_content="Message" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="5" width="8" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="metadata_values">
+                        <label label_content="Metadata Values" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="metadata_keywords">
+                        <label label_content="Metadata Keywords" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="event_id">
+                        <label label_content="Event ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="record_type">
+                        <label label_content="Record Type" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="vcid">
+                        <label label_content="VCID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="ert">
+                        <label label_content="ERT" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="5" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="scet">
+                        <label label_content="SCET" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="5" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="sclk">
+                        <label label_content="SCLK" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="6" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="lst">
+                        <label label_content="LST" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="6" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="rct">
+                        <label label_content="RCT" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="6" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="dss_id">
+                        <label label_content="DSS ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="7" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="session_id">
+                        <label label_content="Session ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="7" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="session_host">
+                        <label label_content="Session Host" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="7" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="realtime">
+                        <label label_content="Realtime" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="8" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="from_sse">
+                        <label label_content="From SSE" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="8" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="is_stale">
+                        <label label_content="Is Stale" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="8" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_results>
+            </entry_section>
+        </advanced_layout>
+    </custom_script>
+</custom-scripts>

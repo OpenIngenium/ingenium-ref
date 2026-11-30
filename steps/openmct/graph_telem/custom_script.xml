@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
+<custom-scripts>
+    <header mission_name="OPENMCT" />
+    <custom_script description="Graph telemetry channels and/or EVRs over a time window via OpenMCT." hash="" script_id="" script_name="graph_telem" script_path="graph_telem.py" is_command="false">
+        <input_field name="start_time" description="The start time of the query window. Any two of start_time, end_time, and timeout are required." phase="AUTHORING" required="NO" type="TIME"></input_field>
+        <input_field name="end_time" description="The end time of the query window. Any two of start_time, end_time, and timeout are required." phase="AUTHORING" required="NO" type="TIME"></input_field>
+        <input_field name="timeout" description="The duration of the query window, combined with start_time or end_time. Any two of start_time, end_time, and timeout are required." phase="AUTHORING" required="NO" type="INT"></input_field>
+        <input_field name="time_domain" description="Time domain to graph telemetry against" phase="AUTHORING" required="NO" type="ENUM" default_value="ERT">
+            <enumeration>
+                <enum symbolic="ERT"></enum>
+                <enum symbolic="SCET"></enum>
+                <enum symbolic="SCLK"></enum>
+            </enumeration>
+        </input_field>
+        <script_entry>
+            <input_field name="datapath" description="Data path to route the telemetry query through" phase="AUTHORING" required="YES" type="DATA_PATH"></input_field>
+            <input_field name="channel" description="The channel to graph from the selected dictionary" phase="AUTHORING" required="NO" type="FLIGHT_TELEM"></input_field>
+            <input_field name="dn_eu" description="Graph the engineering unit (EU) or raw value (DN)." phase="AUTHORING" required="NO" type="ENUM" default_value="DN">
+                <enumeration>
+                    <enum symbolic="DN"></enum>
+                    <enum symbolic="EU"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="evr_level" description="EVR level filter" phase="AUTHORING" required="NO" type="ENUM">
+                <enumeration>
+                    <enum symbolic="FATAL"></enum>
+                    <enum symbolic="WARNING_HI"></enum>
+                    <enum symbolic="WARNING_LO"></enum>
+                    <enum symbolic="WARNING"></enum>
+                    <enum symbolic="COMMAND"></enum>
+                    <enum symbolic="ACTIVITY_HI"></enum>
+                    <enum symbolic="ACTIVITY_LO"></enum>
+                    <enum symbolic="DIAGNOSTIC"></enum>
+                    <enum symbolic="FAULT"></enum>
+                    <enum symbolic="EVR_UNKNOWN"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="evr_id" description="EVR event id to graph" phase="AUTHORING" required="NO" type="STRING"></input_field>
+            <input_field name="evr_name" description="EVR name to graph" phase="AUTHORING" required="NO" type="FLIGHT_EVR"></input_field>
+            <input_field name="evr_message" description="Only graph EVRs whose message contains this text" phase="AUTHORING" required="NO" type="STRING"></input_field>
+            <output_field description="Number of channel samples returned for this entry" name="num_channel_samples" type="INT"/>
+            <output_field description="Number of EVR records returned for this entry" name="num_evr_records" type="INT"/>
+        </script_entry>
+        <output_field description="Start time (in DOY format) of the reference time" name="start_time_date_time" type="STRING"/>
+        <output_field description="Start time (in DOY format) of the query" name="query_start" type="STRING"/>
+        <output_field description="End time (in DOY format) of the query" name="query_end" type="STRING"/>
+        <output_field description="Time series graph of the queried channels and EVRs" name="telem_series" type="SERIES"/>
+        <advanced_layout>
+            <section>
+                <section_header>
+                    <layout_display>
+                        <template template="Graphing telemetry on {time_domain} from: {start_time} to: {end_time} with timeout: {timeout}."></template>
+                        <mouseover_display>
+                            <mouseover_element field_name="start_time_date_time" display_name="Start Time"></mouseover_element>
+                            <mouseover_element field_name="query_start" display_name="Query Start"></mouseover_element>
+                            <mouseover_element field_name="query_end" display_name="Query End"></mouseover_element>
+                        </mouseover_display>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_display>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="start_time">
+                        <label label_content="Start Time" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="1" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="end_time">
+                        <label label_content="End Time" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="6" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="timeout">
+                        <label label_content="Timeout" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="11" width="2" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="time_domain">
+                        <label label_content="Time Domain" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="2" column="1" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </section>
+            <entry_section>
+                <section_header>
+                    <layout_display>
+                        <template template="Channel: {channel} ({dn_eu})"></template>
+                        <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <layout_display>
+                        <template template="EVR: {evr_name} level {evr_level} id {evr_id}"></template>
+                        <layout row="2" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <icon icon_type="STATUS">
+                        <mouseover_display>
+                            <mouseover_element field_name="num_channel_samples" display_name="Channel Samples:"></mouseover_element>
+                            <mouseover_element field_name="num_evr_records" display_name="EVR Records:"></mouseover_element>
+                        </mouseover_display>
+                        <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
+                    </icon>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="datapath" tool_tip="Data path to route the telemetry query through">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="channel" tool_tip="The channel to graph from the selected dictionary">
+                        <label label_content="Channel" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="8" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="dn_eu" tool_tip="Graph the engineering unit (EU) or raw value (DN)">
+                        <label label_content="DN or EU?" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_level" tool_tip="EVR level filter">
+                        <label label_content="Level" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="1" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_id" tool_tip="EVR event id to graph">
+                        <label label_content="EVR ID" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="4" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_name" tool_tip="EVR name to graph">
+                        <label label_content="EVR Name" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="evr_message" tool_tip="Only graph EVRs whose message contains this text">
+                        <label label_content="EVR Message" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="4" column="1" width="8" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+                <section_results>
+                    <layout_field field_name="num_channel_samples">
+                        <label label_content="Channel Samples" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="num_evr_records">
+                        <label label_content="EVR Records" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_results>
+            </entry_section>
+            <section>
+                <section_results>
+                    <series field_name="telem_series">
+                        <label label_content="Telemetry Graph" label_loc="TOP" label_align="CENTER"></label>
+                        <layout row="1" column="1" width="12" height="4" align="CENTER"></layout>
+                    </series>
+                </section_results>
+            </section>
+        </advanced_layout>
+    </custom_script>
+</custom-scripts>

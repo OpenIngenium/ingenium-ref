@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
+<custom-scripts>
+    <header mission_name="OPENMCT" />
+    <custom_script description="Send commands to the simulation via OpenMCT SSE (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="send_cmd_sse" script_path="send_cmd_sse.py" is_command="true">
+        <input_field name="datapath" description="Data path to route commanding through" phase="AUTHORING" required="YES" type="DATA_PATH" />
+        <script_entry>
+            <input_field name="command_string" description="Command stem and arguments" phase="AUTHORING" required="YES" type="SIM_COMMAND" />
+            <output_field description="Command Status" name="cmd_status" type="STRING" />
+            <output_field description="Command Timestamp" name="timestamp" type="STRING" />
+        </script_entry>
+        <advanced_layout>
+            <section>
+                <section_header>
+                    <layout_display>
+                        <template template="Sending commands over data path: {datapath}"></template>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_display>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="datapath" tool_tip="Data path to route commanding through">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </section>
+            <entry_section>
+                <section_header>
+                    <layout_display>
+                        <template template="Send: {command_string}"></template>
+                        <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <icon icon_type="STATUS">
+                        <mouseover_display>
+                            <mouseover_element field_name="cmd_status" display_name="Command Status:"></mouseover_element>
+                            <mouseover_element field_name="timestamp" display_name="Command Time:"/>
+                        </mouseover_display>
+                        <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
+                    </icon>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="command_string" tool_tip="Command stem and arguments">
+                        <label label_content="Command String" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+            </entry_section>
+        </advanced_layout>
+    </custom_script>
+</custom-scripts>

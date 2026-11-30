@@ -1,0 +1,59 @@
+{
+    "custom_script_status": "PASS",
+    "outputs": {
+        "start_time_date_time": "2026-229T22:00:00.000",
+        "query_start": "2026-229T22:00:00.000",
+        "query_end": "2026-229T23:00:00.000"
+    },
+    "entries": [
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel": "E-0001,BUS_VOLTAGE",
+                "dn_eu": "EU",
+                "evr_level": null,
+                "evr_id": null,
+                "evr_name": null,
+                "evr_message": null
+            },
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "num_channel_samples": 120,
+                "num_evr_records": 0
+            }
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel": null,
+                "dn_eu": null,
+                "evr_level": "WARNING_HI",
+                "evr_id": null,
+                "evr_name": "PWR_BUS_UNDERVOLT",
+                "evr_message": null
+            },
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "num_channel_samples": 0,
+                "num_evr_records": 2
+            }
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel": "T-0042,BATT_TEMP",
+                "dn_eu": "DN",
+                "evr_level": "ACTIVITY_LO",
+                "evr_id": "42",
+                "evr_name": "ELEC_001_INIT",
+                "evr_message": "init complete"
+            },
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "num_channel_samples": 87,
+                "num_evr_records": 1
+            }
+        }
+    ],
+    "output_summary": "Graphed 207 channel sample(s) across 2 channel(s) and 3 EVR record(s) from 2026-229T22:00:00.000 to 2026-229T23:00:00.000 (ERT)\nentry 0: 120 channel sample(s), 0 EVR record(s)\nentry 1: 0 channel sample(s), 2 EVR record(s)\nentry 2: 87 channel sample(s), 1 EVR record(s)"
+}

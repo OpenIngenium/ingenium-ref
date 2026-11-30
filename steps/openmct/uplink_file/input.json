@@ -1,0 +1,25 @@
+{
+    "inputs": {
+        "datapath": "ops/flight/datapath1"
+    },
+    "entries": [
+        {
+            "entry_inputs": {
+                "file_path": "/home/user/config/tables/ptable_01.tbl",
+                "onboard_path": "/cf/upload/ptable_01.tbl",
+                "overwrite": false,
+                "verify_receipt": true,
+                "verify_timeout": 60
+            }
+        },
+        {
+            "entry_inputs": {
+                "file_path": "/home/user/config/scripts/boot_safe.prc",
+                "onboard_path": "/cf/scripts/boot_safe.prc",
+                "overwrite": true,
+                "verify_receipt": false,
+                "verify_timeout": 30
+            }
+        }
+    ]
+}

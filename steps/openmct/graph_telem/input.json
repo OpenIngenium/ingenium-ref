@@ -1,0 +1,43 @@
+{
+    "inputs": {
+        "start_time": "2026-229T22:00:00",
+        "end_time": "2026-229T23:00:00",
+        "timeout": null,
+        "time_domain": "ERT"
+    },
+    "entries": [
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel": "E-0001,BUS_VOLTAGE",
+                "dn_eu": "EU",
+                "evr_level": null,
+                "evr_id": null,
+                "evr_name": null,
+                "evr_message": null
+            }
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel": null,
+                "dn_eu": null,
+                "evr_level": "WARNING_HI",
+                "evr_id": null,
+                "evr_name": "PWR_BUS_UNDERVOLT",
+                "evr_message": null
+            }
+        },
+        {
+            "entry_inputs": {
+                "datapath": "ops/flight/datapath1",
+                "channel": "T-0042,BATT_TEMP",
+                "dn_eu": "DN",
+                "evr_level": "ACTIVITY_LO",
+                "evr_id": "42",
+                "evr_name": "ELEC_001_INIT",
+                "evr_message": "init complete"
+            }
+        }
+    ]
+}

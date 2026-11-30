@@ -1,4 +1,5 @@
 -r steps/cosmos/requirements.txt
+-r steps/openmct/requirements.txt
 -r steps/reference/requirements.txt
 pytest>=7.4.0
 pytest-mock>=3.11.0

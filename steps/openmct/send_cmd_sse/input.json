@@ -1,0 +1,17 @@
+{
+    "inputs": {
+        "datapath": "ops/sim/datapath1"
+    },
+    "entries": [
+        {
+            "entry_inputs": {
+                "command_string": "SIM__SET_MODE with MODE \"SAFE\""
+            }
+        },
+        {
+            "entry_inputs": {
+                "command_string": "SIM__INJECT_FAULT with FAULT_ID 7"
+            }
+        }
+    ]
+}
