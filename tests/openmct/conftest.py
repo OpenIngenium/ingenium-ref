@@ -11,9 +11,11 @@ OPENMCT_STEPS_DIR = os.path.join(REPO_ROOT, 'steps', 'openmct')
 
 # Required so `import send_cmd` / `import send_cmd_sse` / `import uplink_file` /
 # `import graph_telem` / `import verify_channel_minmax` / `import
-# wait_verify_channel` / `import wait_evr` work in their respective test modules
+# wait_verify_channel` / `import wait_evr` / `import datapath` work in their
+# respective test modules
 for _step_name in ('send_cmd', 'send_cmd_sse', 'uplink_file', 'graph_telem',
-                   'verify_channel_minmax', 'wait_verify_channel', 'wait_evr'):
+                   'verify_channel_minmax', 'wait_verify_channel', 'wait_evr',
+                   'datapath'):
     _step_dir = os.path.join(OPENMCT_STEPS_DIR, _step_name)
     if _step_dir not in sys.path:
         sys.path.insert(0, _step_dir)

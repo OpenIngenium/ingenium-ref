@@ -1,0 +1,32 @@
+{
+    "states": {
+        "variables": {
+            "datapath": {
+                "command": [
+                    {"ops/flight/cmd0": 8}
+                ],
+                "downlink": []
+            }
+        },
+        "channel_variables": {},
+        "manual_input_variables": {},
+        "mil_1553_variables": {}
+    },
+    "inputs": {},
+    "entries": [
+        {
+            "entry_inputs": {
+                "session_type": "COMMAND",
+                "session_id": 10,
+                "datapath": "ops/flight/cmd1"
+            }
+        },
+        {
+            "entry_inputs": {
+                "session_type": "DOWNLINK",
+                "session_id": 20,
+                "datapath": "ops/flight/tlm1"
+            }
+        }
+    ]
+}

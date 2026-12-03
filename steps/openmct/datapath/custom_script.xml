@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
+<custom-scripts>
+    <header mission_name="OPENMCT" />
+    <custom_script description="Assign datapaths to OpenMCT command/downlink sessions." hash="" script_id="" script_name="datapath" script_path="datapath.py" is_command="true">
+        <script_entry>
+            <input_field name="session_type" description="Type of session the datapath binds to" phase="AUTHORING" required="YES" type="ENUM" default_value="COMMAND">
+                <enumeration>
+                    <enum symbolic="COMMAND"></enum>
+                    <enum symbolic="DOWNLINK"></enum>
+                </enumeration>
+            </input_field>
+            <input_field name="session_id" description="Session id (non-negative integer) to bind the datapath to" phase="AUTHORING" required="YES" type="INT" />
+            <input_field name="datapath" description="Datapath name to bind to the session" phase="AUTHORING" required="YES" type="STRING" />
+            <output_field description="Session id returned by the proxy" name="assigned_session_id" type="INT" />
+            <output_field description="Session start time" name="start_time" type="STRING" />
+            <output_field description="Session parameters" name="parameters" type="STRING" />
+            <output_field description="Session state (downlink sessions)" name="state" type="STRING" />
+            <output_field description="Session topic" name="topic" type="STRING" />
+            <output_field description="Session host" name="host" type="STRING" />
+            <output_field description="Session tags" name="tags" type="STRING" />
+        </script_entry>
+        <advanced_layout>
+            <entry_section>
+                <section_header>
+                    <layout_display>
+                        <template template="Bind {datapath} to {session_type} session {session_id}"></template>
+                        <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
+                    </layout_display>
+                    <icon icon_type="STATUS">
+                        <mouseover_display>
+                            <mouseover_element field_name="assigned_session_id" display_name="Session Id:"></mouseover_element>
+                            <mouseover_element field_name="state" display_name="State:"></mouseover_element>
+                            <mouseover_element field_name="host" display_name="Host:"></mouseover_element>
+                        </mouseover_display>
+                        <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
+                    </icon>
+                </section_header>
+                <section_content>
+                    <layout_field field_name="session_type" tool_tip="Type of session the datapath binds to">
+                        <label label_content="Session Type" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="session_id" tool_tip="Session id to bind the datapath to">
+                        <label label_content="Session Id" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="5" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="datapath" tool_tip="Datapath name to bind to the session">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="8" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_content>
+                <section_results>
+                    <layout_field field_name="assigned_session_id">
+                        <label label_content="Session Id" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="3" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="start_time">
+                        <label label_content="Start Time" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="4" width="5" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="state">
+                        <label label_content="State" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="parameters">
+                        <label label_content="Parameters" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="topic">
+                        <label label_content="Topic" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="host">
+                        <label label_content="Host" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="1" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="tags">
+                        <label label_content="Tags" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="3" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_results>
+            </entry_section>
+        </advanced_layout>
+    </custom_script>
+</custom-scripts>
