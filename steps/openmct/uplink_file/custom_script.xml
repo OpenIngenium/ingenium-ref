@@ -2,16 +2,28 @@
 <?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
 <custom-scripts>
     <header mission_name="OPENMCT" />
-    <custom_script description="Uplink a file to the vehicle via OpenMCT (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="uplink_file" script_path="uplink_file.py" is_command="true">
+    <custom_script description="Uplink files to the vehicle via OpenMCT." hash="" script_id="" script_name="uplink_file" script_path="uplink_file.py" is_command="true">
         <input_field name="datapath" description="Data path to route the file uplink through" phase="AUTHORING" required="YES" type="DATA_PATH" />
         <script_entry>
-            <input_field name="file_path" description="Local path to the file on the agent machine" phase="AUTHORING" required="YES" type="STRING" />
-            <input_field name="onboard_path" description="Destination path on the vehicle" phase="AUTHORING" required="YES" type="STRING" />
+            <input_field name="source_file_path" description="Full host path to the file to uplink" phase="AUTHORING" required="YES" type="STRING" />
+            <input_field name="target_file_path" description="Full destination path on the vehicle" phase="AUTHORING" required="YES" type="STRING" />
+            <input_field name="file_type" description="File type used to build the file into a command file" phase="AUTHORING" required="YES" type="INT" />
             <input_field name="overwrite" description="Overwrite the file if it already exists onboard" phase="AUTHORING" required="YES" type="BOOL" default_value="false" />
+            <input_field name="target" description="Redundant-side target for the uplink" phase="AUTHORING" required="NO" type="ENUM">
+                <enumeration>
+                    <enum symbolic="DEFAULT"></enum>
+                    <enum symbolic="A"></enum>
+                    <enum symbolic="B"></enum>
+                    <enum symbolic="AB"></enum>
+                </enumeration>
+            </input_field>
             <input_field name="verify_receipt" description="Wait for verification that the uplink was received" phase="AUTHORING" required="YES" type="BOOL" default_value="false" />
             <input_field name="verify_timeout" description="Seconds to wait for uplink receipt verification" phase="AUTHORING" required="YES" type="INT" default_value="30" />
-            <output_field description="Uplink Status" name="status" type="STRING" />
+            <output_field description="Uplink Status" name="uplink_status" type="STRING" />
             <output_field description="Uplink Timestamp" name="timestamp" type="STRING" />
+            <output_field description="Command Id" name="command_id" type="STRING" />
+            <output_field description="Uplink dispatched" name="requested" type="STRING" />
+            <output_field description="Files-received count observed on the count channel" name="file_count" type="INT" />
         </script_entry>
         <advanced_layout>
             <section>
@@ -31,39 +43,63 @@
             <entry_section>
                 <section_header>
                     <layout_display>
-                        <template template="Uplink {file_path} to {onboard_path}"></template>
+                        <template template="Uplink {source_file_path} to {target_file_path}"></template>
                         <layout row="1" column="1" width="10" height="1" align="LEFT"></layout>
                     </layout_display>
                     <icon icon_type="STATUS">
                         <mouseover_display>
-                            <mouseover_element field_name="status" display_name="Uplink Status:"></mouseover_element>
+                            <mouseover_element field_name="uplink_status" display_name="Uplink Status:"></mouseover_element>
                             <mouseover_element field_name="timestamp" display_name="Uplink Time:"/>
+                            <mouseover_element field_name="command_id" display_name="Command Id:"/>
+                            <mouseover_element field_name="file_count" display_name="File Count:"/>
                         </mouseover_display>
                         <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
                     </icon>
                 </section_header>
                 <section_content>
-                    <layout_field field_name="file_path" tool_tip="Local path to the file on the agent machine">
-                        <label label_content="Local File Path" label_loc="TOP" label_align="LEFT"></label>
+                    <layout_field field_name="source_file_path" tool_tip="Full host path to the file to uplink">
+                        <label label_content="Source File Path" label_loc="TOP" label_align="LEFT"></label>
                         <layout row="1" column="1" width="6" height="1" align="LEFT"></layout>
                     </layout_field>
-                    <layout_field field_name="onboard_path" tool_tip="Destination path on the vehicle">
-                        <label label_content="Onboard Path" label_loc="TOP" label_align="LEFT"></label>
+                    <layout_field field_name="target_file_path" tool_tip="Full destination path on the vehicle">
+                        <label label_content="Target File Path" label_loc="TOP" label_align="LEFT"></label>
                         <layout row="1" column="7" width="6" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="file_type" tool_tip="File type used to build the file into a command file">
+                        <label label_content="File Type" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="1" width="2" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="overwrite" tool_tip="Overwrite the file if it already exists onboard">
                         <label label_content="Overwrite?" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="2" column="1" width="4" height="1" align="LEFT"></layout>
+                        <layout row="2" column="3" width="2" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="target" tool_tip="Redundant-side target for the uplink">
+                        <label label_content="Target" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="2" column="5" width="2" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="verify_receipt" tool_tip="Wait for verification of uplink receipt">
                         <label label_content="Verify Receipt?" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="2" column="5" width="4" height="1" align="LEFT"></layout>
+                        <layout row="2" column="7" width="3" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="verify_timeout" tool_tip="Seconds to wait for uplink receipt">
                         <label label_content="Timeout (s)" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="2" column="9" width="4" height="1" align="LEFT"></layout>
+                        <layout row="2" column="10" width="3" height="1" align="LEFT"></layout>
                     </layout_field>
                 </section_content>
+                <section_results>
+                    <layout_field field_name="command_id">
+                        <label label_content="Command Id" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="file_count">
+                        <label label_content="File Count" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="5" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="requested">
+                        <label label_content="Requested" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="9" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_results>
             </entry_section>
         </advanced_layout>
     </custom_script>

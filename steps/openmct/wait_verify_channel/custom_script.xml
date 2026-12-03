@@ -2,7 +2,8 @@
 <?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
 <custom-scripts>
     <header mission_name="OPENMCT" />
-    <custom_script description="Wait for and/or verify a telemetry channel value via OpenMCT (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="wait_verify_channel" script_path="wait_verify_channel.py" is_command="false">
+    <custom_script description="Wait for and/or verify telemetry channel values via OpenMCT." hash="" script_id="" script_name="wait_verify_channel" script_path="wait_verify_channel.py" is_command="false">
+        <input_field name="datapath" description="Data path to route the telemetry query through" phase="AUTHORING" required="YES" type="DATA_PATH"></input_field>
         <input_field name="start_time" description="The start time to query against (if none is provided the script will use the current time)." phase="AUTHORING" required="YES" type="TIME"></input_field>
         <input_field name="timeout" description="This, along with the start time, determines the time range to look for the telemetry value" phase="AUTHORING" required="YES" type="INT"></input_field>
         <input_field name="lookback" description="A negative offset on the start time to use in the query." phase="AUTHORING" required="YES" type="INT"></input_field>
@@ -13,7 +14,6 @@
             </enumeration>
         </input_field>
         <script_entry>
-            <input_field name="datapath" description="Data path to route the telemetry query through" phase="AUTHORING" required="YES" type="DATA_PATH"></input_field>
             <input_field name="channel_id" description="The channel id to query (e.g. E-0001)" phase="AUTHORING" required="YES" type="STRING"></input_field>
             <input_field name="channel_name" description="The channel name from the selected dictionary" phase="AUTHORING" required="NO" type="FLIGHT_TELEM"></input_field>
             <input_field name="dn_eu" description="Evaluate the engineering unit (EU) or raw value (DN)." phase="AUTHORING" required="YES" type="ENUM" default_value="EU">
@@ -51,26 +51,30 @@
             <section>
                 <section_header>
                     <layout_display>
-                        <template template="Querying channels starting: {start_time} with lookback: {lookback} and timeout: {timeout}."></template>
+                        <template template="Querying channels on {datapath} starting: {start_time} with lookback: {lookback} and timeout: {timeout}."></template>
                         <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
                     </layout_display>
                 </section_header>
                 <section_content>
+                    <layout_field field_name="datapath" tool_tip="Data path to route the telemetry query through">
+                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                    </layout_field>
                     <layout_field field_name="start_time">
                         <label label_content="Start Time" label_loc="TOP" label_align="CENTER"></label>
-                        <layout row="1" column="1" width="5" height="1" align="LEFT"></layout>
+                        <layout row="2" column="1" width="5" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="lookback">
                         <label label_content="Lookback" label_loc="TOP" label_align="CENTER"></label>
-                        <layout row="1" column="6" width="2" height="1" align="LEFT"></layout>
+                        <layout row="2" column="6" width="2" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="timeout">
                         <label label_content="Timeout" label_loc="TOP" label_align="CENTER"></label>
-                        <layout row="1" column="8" width="2" height="1" align="LEFT"></layout>
+                        <layout row="2" column="8" width="2" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="verify_wait">
                         <label label_content="Verify or Wait?" label_loc="TOP" label_align="CENTER"></label>
-                        <layout row="1" column="10" width="3" height="1" align="LEFT"></layout>
+                        <layout row="2" column="10" width="3" height="1" align="LEFT"></layout>
                     </layout_field>
                 </section_content>
             </section>
@@ -94,29 +98,25 @@
                     </icon>
                 </section_header>
                 <section_content>
-                    <layout_field field_name="datapath" tool_tip="Data path to route the telemetry query through">
-                        <label label_content="Data Path" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
-                    </layout_field>
                     <layout_field field_name="channel_id" tool_tip="The channel id to query">
                         <label label_content="Channel ID" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="2" column="1" width="4" height="1" align="LEFT"></layout>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="channel_name" tool_tip="The channel name from the selected dictionary">
                         <label label_content="Channel Name" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="2" column="5" width="8" height="1" align="LEFT"></layout>
+                        <layout row="1" column="5" width="8" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="dn_eu" tool_tip="Evaluate the engineering unit (EU) or raw value (DN)">
                         <label label_content="DN or EU?" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="3" column="1" width="3" height="1" align="LEFT"></layout>
+                        <layout row="2" column="1" width="3" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="verify_on" tool_tip="Check the value received or the delta from the last evaluation">
                         <label label_content="Verify On?" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="3" column="4" width="3" height="1" align="LEFT"></layout>
+                        <layout row="2" column="4" width="3" height="1" align="LEFT"></layout>
                     </layout_field>
                     <layout_field field_name="verification_condition" tool_tip="How to evaluate this telemetry">
                         <label label_content="Verification Condition" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="3" column="7" width="6" height="1" align="LEFT"></layout>
+                        <layout row="2" column="7" width="6" height="1" align="LEFT"></layout>
                     </layout_field>
                 </section_content>
                 <section_results>

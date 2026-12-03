@@ -23,7 +23,7 @@ Steps live here rather than alongside the libraries they depend on, so that the
         -   `halt_all_scripts/`: Halt every running COSMOS script.
         -   `query_telem/`: Query and verify COSMOS telemetry.
     -   `openmct/`: Steps for [OpenMCT](https://nasa.github.io/openmct/), built on `ing_lib_openmct`.
-        All are stubs reporting ERROR until the library exists; step contracts are defined for `send_cmd`, `send_cmd_sse`, and `uplink_file`.
+        `send_cmd`, `send_cmd_sse`, `graph_telem`, `uplink_file`, `wait_verify_channel`, and `verify_channel_minmax` are implemented; `wait_evr` is a stub reporting ERROR until its step logic lands.
         -   `send_cmd/`: Send commands via OpenMCT.
         -   `send_cmd_sse/`: Send commands via OpenMCT SSE.
         -   `wait_verify_channel/`: Wait for and/or verify a telemetry channel.
@@ -74,6 +74,11 @@ python steps/reference/basic_reference_step/basic_reference_step.py input.json o
 
 The COSMOS steps additionally read their connection settings from the environment
 (`COSMOS_URL`, `COSMOS_SCOPE`, `COSMOS_USERNAME`, `COSMOS_PASSWORD`, `COSMOS_VERIFY_SSL`, `COSMOS_AUTH_MODE`).
+
+The OpenMCT steps read `OPENMCT_URL` and `OPENMCT_VERIFY_SSL` for the proxy
+connection; receipt verification in `send_cmd`/`uplink_file` also needs the
+telemetry channel ids in `OPENMCT_FSW_CMD_COUNT_CHANNEL`,
+`OPENMCT_HW_CMD_COUNT_CHANNEL`, and `OPENMCT_FILES_RECEIVED_CHANNEL`.
 
 ## Development
 

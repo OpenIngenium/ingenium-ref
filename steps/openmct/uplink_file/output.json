@@ -1,28 +1,50 @@
 {
-    "custom_script_status": "ERROR",
+    "states": {
+        "variables": {},
+        "channel_variables": {},
+        "manual_input_variables": {},
+        "mil_1553_variables": {}
+    },
+    "custom_script_status": "PASS",
     "entries": [
         {
             "entry_inputs": {
-                "file_path": "/home/user/config/tables/ptable_01.tbl",
-                "onboard_path": "/cf/upload/ptable_01.tbl",
+                "source_file_path": "/home/user/config/tables/ptable_01.tbl",
+                "target_file_path": "/cf/upload/ptable_01.tbl",
+                "file_type": 8,
                 "overwrite": false,
+                "target": "DEFAULT",
                 "verify_receipt": true,
                 "verify_timeout": 60
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "uplink_status": "success",
+                "timestamp": "2026-307T12:00:00.000",
+                "command_id": "cmd-abc",
+                "requested": "FILE_UPLINK",
+                "file_count": "6"
+            }
         },
         {
             "entry_inputs": {
-                "file_path": "/home/user/config/scripts/boot_safe.prc",
-                "onboard_path": "/cf/scripts/boot_safe.prc",
+                "source_file_path": "/home/user/config/scripts/boot_safe.prc",
+                "target_file_path": "/cf/scripts/boot_safe.prc",
+                "file_type": 10,
                 "overwrite": true,
+                "target": "A",
                 "verify_receipt": false,
                 "verify_timeout": 30
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "uplink_status": "success",
+                "timestamp": "2026-307T12:00:05.000",
+                "command_id": "cmd-def",
+                "requested": "FILE_UPLINK",
+                "file_count": ""
+            }
         }
     ],
-    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+    "output_summary": "Uplinked /home/user/config/tables/ptable_01.tbl to /cf/upload/ptable_01.tbl with status PASS\nUplinked /home/user/config/scripts/boot_safe.prc to /cf/scripts/boot_safe.prc with status PASS\n"
 }

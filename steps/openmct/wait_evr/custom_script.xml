@@ -2,7 +2,7 @@
 <?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
 <custom-scripts>
     <header mission_name="OPENMCT" />
-    <custom_script description="Wait for an EVR message via OpenMCT (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="wait_evr" script_path="wait_evr.py" is_command="false">
+    <custom_script description="Wait for an EVR message via OpenMCT." hash="" script_id="" script_name="wait_evr" script_path="wait_evr.py" is_command="false">
         <input_field name="start_time" description="The start time to query against (if none is provided the script will use the current time)." phase="AUTHORING" required="YES" type="TIME"></input_field>
         <input_field name="timeout" description="This, along with the start time, determines the time range to look for the EVR" phase="AUTHORING" required="YES" type="INT"></input_field>
         <input_field name="lookback" description="A negative offset on the start time to use in the query." phase="AUTHORING" required="YES" type="INT"></input_field>

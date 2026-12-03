@@ -21,6 +21,9 @@ for _step_name in ('send_cmd', 'send_cmd_sse', 'uplink_file', 'graph_telem',
 OPENMCT_ENV_VARS = [
     'OPENMCT_URL',
     'OPENMCT_VERIFY_SSL',
+    'OPENMCT_FSW_CMD_COUNT_CHANNEL',
+    'OPENMCT_HW_CMD_COUNT_CHANNEL',
+    'OPENMCT_FILES_RECEIVED_CHANNEL',
 ]
 
 

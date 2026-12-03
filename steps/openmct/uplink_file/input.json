@@ -5,18 +5,22 @@
     "entries": [
         {
             "entry_inputs": {
-                "file_path": "/home/user/config/tables/ptable_01.tbl",
-                "onboard_path": "/cf/upload/ptable_01.tbl",
+                "source_file_path": "/home/user/config/tables/ptable_01.tbl",
+                "target_file_path": "/cf/upload/ptable_01.tbl",
+                "file_type": 8,
                 "overwrite": false,
+                "target": "DEFAULT",
                 "verify_receipt": true,
                 "verify_timeout": 60
             }
         },
         {
             "entry_inputs": {
-                "file_path": "/home/user/config/scripts/boot_safe.prc",
-                "onboard_path": "/cf/scripts/boot_safe.prc",
+                "source_file_path": "/home/user/config/scripts/boot_safe.prc",
+                "target_file_path": "/cf/scripts/boot_safe.prc",
+                "file_type": 10,
                 "overwrite": true,
+                "target": "A",
                 "verify_receipt": false,
                 "verify_timeout": 30
             }

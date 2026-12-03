@@ -8,7 +8,8 @@
                 "command_type": "FSW",
                 "command_string": "EXAMPLE__CMD with ARG1 5, LABEL \"Sample Text\"",
                 "verify_receipt": true,
-                "verify_timeout": 30
+                "verify_timeout": 30,
+                "command_delay": 1
             }
         },
         {
@@ -16,7 +17,8 @@
                 "command_type": "HW",
                 "command_string": "HW__POWER_CYCLE with CHANNEL 3",
                 "verify_receipt": false,
-                "verify_timeout": 30
+                "verify_timeout": 30,
+                "command_delay": 1
             }
         }
     ]

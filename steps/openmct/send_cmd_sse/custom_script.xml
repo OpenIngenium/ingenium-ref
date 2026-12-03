@@ -2,12 +2,15 @@
 <?xml-model href="file:../../../docs/custom_script_schema.rnc" type="application/relax-ng-compact-syntax"?>
 <custom-scripts>
     <header mission_name="OPENMCT" />
-    <custom_script description="Send commands to the simulation via OpenMCT SSE (stub - implementation pending ingenium-lib-openmct)." hash="" script_id="" script_name="send_cmd_sse" script_path="send_cmd_sse.py" is_command="true">
+    <custom_script description="Send commands to the simulation via OpenMCT SSE." hash="" script_id="" script_name="send_cmd_sse" script_path="send_cmd_sse.py" is_command="true">
         <input_field name="datapath" description="Data path to route commanding through" phase="AUTHORING" required="YES" type="DATA_PATH" />
         <script_entry>
             <input_field name="command_string" description="Command stem and arguments" phase="AUTHORING" required="YES" type="SIM_COMMAND" />
+            <input_field name="command_delay" description="Seconds to wait after this entry before the next command" phase="AUTHORING" required="NO" type="FLOAT" default_value="1" />
             <output_field description="Command Status" name="cmd_status" type="STRING" />
             <output_field description="Command Timestamp" name="timestamp" type="STRING" />
+            <output_field description="Command Id" name="command_id" type="STRING" />
+            <output_field description="Command string dispatched" name="requested" type="STRING" />
         </script_entry>
         <advanced_layout>
             <section>
@@ -34,16 +37,31 @@
                         <mouseover_display>
                             <mouseover_element field_name="cmd_status" display_name="Command Status:"></mouseover_element>
                             <mouseover_element field_name="timestamp" display_name="Command Time:"/>
+                            <mouseover_element field_name="command_id" display_name="Command Id:"/>
                         </mouseover_display>
                         <layout row="1" column="12" width="1" height="1" align="RIGHT"></layout>
                     </icon>
                 </section_header>
                 <section_content>
+                    <layout_field field_name="command_delay" tool_tip="Seconds to wait after this entry before the next command">
+                        <label label_content="Delay (s)" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="2" height="1" align="LEFT"></layout>
+                    </layout_field>
                     <layout_field field_name="command_string" tool_tip="Command stem and arguments">
                         <label label_content="Command String" label_loc="TOP" label_align="LEFT"></label>
-                        <layout row="1" column="1" width="12" height="1" align="LEFT"></layout>
+                        <layout row="2" column="1" width="12" height="1" align="LEFT"></layout>
                     </layout_field>
                 </section_content>
+                <section_results>
+                    <layout_field field_name="command_id">
+                        <label label_content="Command Id" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="1" width="4" height="1" align="LEFT"></layout>
+                    </layout_field>
+                    <layout_field field_name="requested">
+                        <label label_content="Requested" label_loc="TOP" label_align="LEFT"></label>
+                        <layout row="1" column="5" width="8" height="1" align="LEFT"></layout>
+                    </layout_field>
+                </section_results>
             </entry_section>
         </advanced_layout>
     </custom_script>

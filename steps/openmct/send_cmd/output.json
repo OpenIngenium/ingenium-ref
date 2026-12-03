@@ -1,4 +1,10 @@
 {
+    "states": {
+        "variables": {},
+        "channel_variables": {},
+        "manual_input_variables": {},
+        "mil_1553_variables": {}
+    },
     "custom_script_status": "ERROR",
     "entries": [
         {
@@ -6,21 +12,35 @@
                 "command_type": "FSW",
                 "command_string": "EXAMPLE__CMD with ARG1 5, LABEL \"Sample Text\"",
                 "verify_receipt": true,
-                "verify_timeout": 30
+                "verify_timeout": 30,
+                "command_delay": 1
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PENDING",
+            "entry_outputs": {
+                "cmd_status": "",
+                "timestamp": "",
+                "command_id": "",
+                "requested": "",
+                "cmd_count": ""
+            }
         },
         {
             "entry_inputs": {
                 "command_type": "HW",
                 "command_string": "HW__POWER_CYCLE with CHANNEL 3",
                 "verify_receipt": false,
-                "verify_timeout": 30
+                "verify_timeout": 30,
+                "command_delay": 1
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PENDING",
+            "entry_outputs": {
+                "cmd_status": "",
+                "timestamp": "",
+                "command_id": "",
+                "requested": "",
+                "cmd_count": ""
+            }
         }
     ],
-    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+    "output_summary": "Failed to list command sessions: Unexpected error during request to /command-sessions: Invalid URL '/command-sessions': No scheme supplied. Perhaps you meant https:///command-sessions?"
 }

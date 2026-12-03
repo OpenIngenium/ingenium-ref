@@ -5,12 +5,14 @@
     "entries": [
         {
             "entry_inputs": {
-                "command_string": "SIM__SET_MODE with MODE \"SAFE\""
+                "command_string": "SIM__SET_MODE with MODE \"SAFE\"",
+                "command_delay": 1
             }
         },
         {
             "entry_inputs": {
-                "command_string": "SIM__INJECT_FAULT with FAULT_ID 7"
+                "command_string": "SIM__INJECT_FAULT with FAULT_ID 7",
+                "command_delay": 1
             }
         }
     ]

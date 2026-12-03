@@ -1,5 +1,14 @@
 {
+    "states": {
+        "variables": {},
+        "channel_variables": {
+            "T-0042": "0"
+        },
+        "manual_input_variables": {},
+        "mil_1553_variables": {}
+    },
     "inputs": {
+        "datapath": "ops/flight/datapath1",
         "start_time": "2026-08-17T22:00:00Z",
         "timeout": 600,
         "lookback": 10,
@@ -8,7 +17,6 @@
     "entries": [
         {
             "entry_inputs": {
-                "datapath": "ops/flight/datapath1",
                 "channel_id": "E-0001",
                 "channel_name": "E-0001,BUS_VOLTAGE",
                 "dn_eu": "EU",
@@ -18,7 +26,6 @@
         },
         {
             "entry_inputs": {
-                "datapath": "ops/flight/datapath1",
                 "channel_id": "T-0042",
                 "channel_name": "T-0042,BATT_TEMP",
                 "dn_eu": "DN",

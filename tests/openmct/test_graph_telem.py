@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import pytest
 
 import graph_telem
+from ing_lib import steps
 from ing_lib.steps import InputError
 
 
@@ -46,7 +47,10 @@ def mock_io(mocker):
     """Mock the file I/O helpers used by main() so no real files are touched."""
     mocker.patch.object(graph_telem, 'get_input_output_paths',
                         return_value=('/tmp/in.json', '/tmp/out.json'))
+    # abort_script resolves write_output_file in the ing_lib.steps namespace,
+    # so patch it in both modules with the same mock
     write_mock = mocker.patch.object(graph_telem, 'write_output_file')
+    mocker.patch.object(steps, 'write_output_file', write_mock)
     mocker.patch.object(graph_telem, 'write_series_file')
     return write_mock
 
@@ -181,7 +185,6 @@ class TestMain:
         output = last_output_dict(mock_io)
         assert output['custom_script_status'] == 'ERROR'
         assert 'Failed to list downlink sessions' in output['output_summary']
-        assert all(e['verification_status'] == 'ERROR' for e in output['entries'])
 
     def test_unbound_datapath_fails_step_and_identifies_entries(self, mocker, mock_io):
         set_input(mocker, make_input([
@@ -201,9 +204,6 @@ class TestMain:
         assert 'entry 1' in output['output_summary']
         assert 'ops/flight/datapath_bad' in output['output_summary']
         assert 'ops/flight/datapath1' in output['output_summary']
-        # Only the offending entry is flagged ERROR; the valid one stays PENDING
-        assert output['entries'][0]['verification_status'] == 'PENDING'
-        assert output['entries'][1]['verification_status'] == 'ERROR'
 
 
 class TestTimeWindowInputs:
@@ -218,7 +218,6 @@ class TestTimeWindowInputs:
         assert excinfo.value.code == -1
         output = last_output_dict(mock_io)
         assert output['custom_script_status'] == 'ERROR'
-        assert all(e['verification_status'] == 'ERROR' for e in output['entries'])
 
     def test_non_doy_time_errors(self, mocker, mock_io):
         set_input(mocker, make_input([make_entry()], start_time='2026-08-17T22:00:00Z'))
@@ -321,7 +320,7 @@ class TestQueries:
                      client.query_evrs_dp.call_args_list}
         assert name_args == {'PWR_BUS_UNDERVOLT', 'ELEC_001_INIT'}
 
-    def test_channel_query_error_flags_entries_on_datapath(self, mocker, mock_io):
+    def test_channel_query_error_reports_datapath(self, mocker, mock_io):
         set_input(mocker, make_input([
             make_entry(datapath='ops/flight/datapath1'),
             make_entry(datapath='ops/flight/datapath2'),
@@ -341,8 +340,7 @@ class TestQueries:
         assert excinfo.value.code == -1
         output = last_output_dict(mock_io)
         assert output['custom_script_status'] == 'ERROR'
-        assert output['entries'][1]['verification_status'] == 'ERROR'
-        assert output['entries'][0]['verification_status'] == 'PENDING'
+        assert 'ops/flight/datapath2' in output['output_summary']
 
     def test_evr_query_error_exits_with_error(self, mocker, mock_io):
         set_input(mocker, make_input([
@@ -417,7 +415,7 @@ class TestSeriesAndOutputs:
             ('2026-229T22:30:00.000', 'bus undervolt')]
 
         colors = [s['color'] for s in telem['series']]
-        assert all(c in graph_telem.SERIES_COLOR_PALETTE for c in colors)
+        assert all(c in steps.SERIES_COLOR_PALETTE for c in colors)
         assert len(set(colors)) == len(colors)
 
     def test_dn_and_eu_same_channel_disambiguated(self, mocker, mock_io):

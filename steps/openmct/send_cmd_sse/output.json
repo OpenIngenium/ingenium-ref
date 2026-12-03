@@ -1,20 +1,38 @@
 {
+    "states": {
+        "variables": {},
+        "channel_variables": {},
+        "manual_input_variables": {},
+        "mil_1553_variables": {}
+    },
     "custom_script_status": "ERROR",
     "entries": [
         {
             "entry_inputs": {
-                "command_string": "SIM__SET_MODE with MODE \"SAFE\""
+                "command_string": "SIM__SET_MODE with MODE \"SAFE\"",
+                "command_delay": 1
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PENDING",
+            "entry_outputs": {
+                "cmd_status": "",
+                "timestamp": "",
+                "command_id": "",
+                "requested": ""
+            }
         },
         {
             "entry_inputs": {
-                "command_string": "SIM__INJECT_FAULT with FAULT_ID 7"
+                "command_string": "SIM__INJECT_FAULT with FAULT_ID 7",
+                "command_delay": 1
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PENDING",
+            "entry_outputs": {
+                "cmd_status": "",
+                "timestamp": "",
+                "command_id": "",
+                "requested": ""
+            }
         }
     ],
-    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+    "output_summary": "Data path 'ops/sim/datapath1' is not bound to any open command session. Available command data paths: none"
 }

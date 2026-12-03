@@ -1,30 +1,73 @@
 {
-    "custom_script_status": "ERROR",
+    "states": {
+        "variables": {},
+        "channel_variables": {
+            "E-0001": "29.7",
+            "T-0042": "5"
+        },
+        "manual_input_variables": {},
+        "mil_1553_variables": {}
+    },
+    "custom_script_status": "PASS",
     "entries": [
         {
             "entry_inputs": {
-                "datapath": "ops/flight/datapath1",
                 "channel_id": "E-0001",
                 "channel_name": "E-0001,BUS_VOLTAGE",
                 "dn_eu": "EU",
                 "verify_on": "VALUE",
                 "verification_condition": "GREATER_THAN,28,,"
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "measured_value": "29.7",
+                "actual_value": "29.7",
+                "telem_time": "2026-229T22:00:10.000",
+                "channel_id": "E-0001",
+                "dn": "101",
+                "eu": "29.7",
+                "ert": "2026-229T22:00:10.000",
+                "scet": "2026-229T10:00:05.000",
+                "sclk": "123456789",
+                "lst": "Sol-1234",
+                "record_type": "realtime",
+                "dn_alarm_state": "NONE",
+                "eu_alarm_state": "NONE",
+                "module": "test_module",
+                "realtime": "true",
+                "dss_id": "25",
+                "is_stale": 0
+            }
         },
         {
             "entry_inputs": {
-                "datapath": "ops/flight/datapath1",
                 "channel_id": "T-0042",
                 "channel_name": "T-0042,BATT_TEMP",
                 "dn_eu": "DN",
                 "verify_on": "CHANGE",
                 "verification_condition": "NOT_EQUAL,0,,"
             },
-            "verification_status": "ERROR",
-            "entry_outputs": {}
+            "verification_status": "PASS",
+            "entry_outputs": {
+                "measured_value": "5",
+                "actual_value": 5.0,
+                "telem_time": "2026-229T22:00:09.000",
+                "channel_id": "T-0042",
+                "dn": "5",
+                "eu": "-12.3",
+                "ert": "2026-229T22:00:09.000",
+                "scet": "2026-229T10:00:04.000",
+                "sclk": "123456788",
+                "lst": "Sol-1234",
+                "record_type": "realtime",
+                "dn_alarm_state": "NONE",
+                "eu_alarm_state": "NONE",
+                "module": "test_module",
+                "realtime": "true",
+                "dss_id": "25",
+                "is_stale": 0
+            }
         }
     ],
-    "output_summary": "ingenium-lib-openmct is not installed; this step is a stub and cannot execute"
+    "output_summary": "Queried Channel E-0001 with status of PASS\nQueried Channel T-0042 with status of PASS\n"
 }
